@@ -92,4 +92,19 @@ For further documentation on 'ffmpeg', [please read their official documentation
 * ['ffmpeg''s documentation regarding 'DirectShow'](https://trac.ffmpeg.org/wiki/DirectShow).
 
 #Streaming Audio:#
-Audio is a bit of an issue itself. Though, you could stream audio yourself using 'ffmpeg' (Or similar), this "README" does not cover this. Documentation regarding audio streaming may be provided at a later date. In the mean time, if you're using a voice chatting client, options may be available to send audio to players. For example, Windows has the "Stereo Mix" device, as well as a number of third-party solutions. If all else fails, [you can look into RTMP audio streaming using 'ffmpeg'](https://trac.ffmpeg.org/wiki/StreamingGuide). As far as DirectShow goes, you may be able to retrieve audio by specifying an audio device to 'ffmpeg'. For further documentation on this subject, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
+Audio streaming may be done separately, or through 'ffmpeg'. For the sake of example, I will be showing you how to stream audio with your video. Please view the ["Streaming Video" section](#Streaming-Video) beforehand.
+
+Following the example in the video section, we can add to the command-line arguments for the 'ffmpeg' binary specifically. First off, we'll want to specify an audio device/stream to 'dshow'.
+To do this, add:
+> :audio="AUDIO_STREAM_HERE"
+
+to the end of the video-string (Next to the right quote). The device/stream you use as your 'AUDIO_STREAM_HERE' argument can be found by enumerating the DirectShow devices/streams available.
+As posted above, this can be done by using this command from the command-line:
+> ffmpeg -list_devices true -f dshow -i dummy
+
+That will output a specific section for audio devices. If your intent is to output the system's default sound stream, you can specify "virtual-audio-capturer". This "capturer" is not always ideal, however. Third party solutions are available for virtual audio devices on Windows. Such tools will allow you to sandbox specific applications' audio playback. If you're using the system that's running the game/application you're streaming, this can be a necessity. For example, audio would be problematic using the "virtual capturer" if the host machine is being used to voice chat with the players who are listening.
+
+Once you've picked your audio device, you need to ensure it can output the format you require. In the event you receive an error regarding the audio format, you may need to specify an audio codec. In this case, we'll be using 'libmp3lame'. For details on MP3 encoding, [click here](https://trac.ffmpeg.org/wiki/Encode/MP3). To use this encoder, simply add the following after you insert the audio-stream segment:
+> -acodec libmp3lame -ar 44100
+
+The "ar" argument specifies the sample-rate of the audio. That should be sufficient to stream audio. For more information on using 'libmp3lame', [click here](https://www.ffmpeg.org/ffmpeg-codecs.html#libmp3lame-1). In the event audio streaming causes video delay, external solutions may be necessary.
