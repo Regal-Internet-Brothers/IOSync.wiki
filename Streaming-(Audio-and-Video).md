@@ -1,9 +1,9 @@
-#Streaming video:#
+#Streaming Video:#
 NOTE: Video streaming requires an RTMP server for this example. 
 
-Video can be streamed and received using (Mostly open source) tools like ['FFMPEG'](http://ffmpeg.org), and ['NGINX'](http://nginx.org). Compiled binaries can be found on the websites linked.
+Video can be streamed and received using (Mostly open source) tools like ['ffmpeg'](http://ffmpeg.org), and ['NGINX'](http://nginx.org). Compiled binaries can be found on the websites linked.
 
-Several streaming solutions are available aside from FFMPEG, but they usually aren't oriented around zero-latency streaming. *For example, [OBS (Open Broadcast Software)](https://obsproject.com) is a great solution for normal video streams, but it tends to be problematic for this kind of setup.*
+Several streaming solutions are available aside from 'ffmpeg', but they usually aren't oriented around zero-latency streaming. *For example, [OBS (Open Broadcast Software)](https://obsproject.com) is a great solution for normal video streams, but it tends to be problematic for this kind of setup.*
 
 NGINX has specific versions with RTMP support, RTMP support will be needed to follow this recommended solution. For Windows machines, you can find [compiled binaries here](http://nginx-win.ecsds.eu). For more information, please view the "Notable references" section.
 
@@ -15,13 +15,13 @@ Initial testing of NGINX for these purposes was done using the following setting
 
 Using those settings should not be required, and could be problematic. It's usually best to stick with the default settings.
 
-Once you have an RTMP server running (Either on a dedicated machine, or on one of the computers participating), you'll need to stream to the server. Options are available with FFMPEG to stream directly to individuals, but this segment does not cover this. In most situations where you have more than one person viewing the game, direct streaming isn't as viable.
+Once you have an RTMP server running (Either on a dedicated machine, or on one of the computers participating), you'll need to stream to the server. Options are available with 'ffmpeg' to stream directly to individuals, but this segment does not cover this. In most situations where you have more than one person viewing the game, direct streaming isn't as viable.
 
 Using ffmpeg, you can stream to the RTMP server using whichever commands you wish. The exact method of streaming depends on your situation. This segment covers 'DirectShow' streams/devices (And by extension, [Dxtory](http://exkode.com/dxtory-features-en.html)) on Windows. This segment also only covers streaming with X264, if you do not have a distribution of it, [you can find one here](http://www.videolan.org/developers/x264.html). Other encoders have yet to be documented. Using X264, we are able to encode and decode video from the RTMP stream.
 
 Documented Situations:
 * On Windows using Dxtory (Proprietary software required):
-  * Dxtory provides DirectShow "devices", which are usable from FFMPEG. These are currently called "Dxtory Video X", where X is a number between 1 and 4. Example: "Dxtory Video 1"
+  * Dxtory provides DirectShow "devices", which are usable from 'ffmpeg'. These are currently called "Dxtory Video X", where X is a number between 1 and 4. Example: "Dxtory Video 1"
 * On Windows using the generic screen recorder (Free for Windows users):
   * Generic screen recording can be done using the "screen-capture-recorder" device/stream. When using this stream, the ["crop filter"](https://ffmpeg.org/ffmpeg-filters.html#crop) may be useful. The filters are very useful if you're willing to learn how to use them. Crop filter example: "-vf crop=WIDTH:HEIGH" (Where 'WIDTH' and 'HEIGHT' are user-defined)
 
@@ -42,7 +42,7 @@ How to fill out the template:
     * This will be the resolution of the encoded video. Please supply the resolution using the correct syntax. Example: "640x480".
     * For the area of the DirectDraw stream/device used, [please view the "crop filter" documentation](https://ffmpeg.org/ffmpeg-filters.html#crop). Using this is ideal when using the "screen-recorder" device/stream.
   * THREAD_COUNT_HERE:
-    * The number of threads available to FFMPEG and/or X264. For more information, please view the official documentation.
+    * The number of threads available to 'ffmpeg' and/or X264. For more information, please view the official documentation.
     * If unsure, either remove the "-threads" section, or set this to 0.
   * X264_PRESET_HERE:
     * This is the X264 preset; if you've used X264 before, then you know what this is.
@@ -69,27 +69,27 @@ How to fill out the template:
 
 **For extra information regarding X264 presets and configuration, [please visit this page](https://trac.ffmpeg.org/wiki/Encode/H.264).**
 
-Once you've filled out the above template (Or wrote it yourself), use that command from the command-line in the "binaries" folder ("bin") of your distribution of FFMPEG. Doing this should result in the stream beginning, and being broadcast to anyone who connects to the RTMP server.
+Once you've filled out the above template (Or wrote it yourself), use that command from the command-line in the "binaries" folder ("bin") of your distribution of 'ffmpeg'. Doing this should result in the stream beginning, and being broadcast to anyone who connects to the RTMP server.
 
 **Now that we've set up our stream, and an RTMP, players need to actually watch it.** Watching the stream can be done using a number of media players, for example, Media Player Class and VLC have RTMP support. Using these media players may be beneficial, however, their options for reading RTMP streams aren't covered here.
 
-For the sake of example, we'll be keeping things simple by using 'ffshow'. 'ffshow' is a tool (Commonly distributed with the FFMPEG project), which allows you to playback audio and/or video. We'll be using it to read the RTMP stream.
+For the sake of example, we'll be keeping things simple by using 'ffshow'. 'ffshow' is a tool (Commonly distributed with the 'ffmpeg' project), which allows you to playback audio and/or video. We'll be using it to read the RTMP stream.
 
 Following the documentation for the previous template, this should be straight forward:
 > ffplay rtmp://RTMP_SERVER_ADDRESS_HERE:RTMP_PORT_HERE/APPLICATION_NAME_HERE/STREAM_NAME_OF_CHOICE -fflags nobuffer
 
-The "-fflags nobuffer" segment is of interest, and it's one of the reasons we recommend 'ffplay'. The "nobuffer" flag keeps the player from buffering extra information before displaying what it already downloaded. This allows us to stream with less of a delay to the player. Options for this may be available for other third-party media players. For more information on 'ffplay' argument, [click here](https://www.ffmpeg.org/ffplay.html).
+The "-fflags nobuffer" segment is of interest, and it's one of the reasons we recommend 'ffplay'. The "nobuffer" flag keeps the player from buffering extra information before displaying what it already has downloaded. This allows us to stream with less of a delay to the player. Options for this may be available for other third-party media players. For more information on 'ffplay', [click here](https://www.ffmpeg.org/ffplay.html).
 
 As far as video is concerned, everything should be in working order.
 
-For further documentation on FFMPEG, [please read their official documentation](https://trac.ffmpeg.org/wiki/StreamingGuide).
+For further documentation on 'ffmpeg', [please read their official documentation](https://trac.ffmpeg.org/wiki/StreamingGuide).
 
 **Notable references:**
-* [The FFMPEG streaming guide.](https://trac.ffmpeg.org/wiki/StreamingGuide)
-* [General documentation for FFMPEG.](https://ffmpeg.org/ffmpeg.html)
+* [The 'ffmpeg' streaming guide.](https://trac.ffmpeg.org/wiki/StreamingGuide)
+* [General documentation for 'ffmpeg'.](https://ffmpeg.org/ffmpeg.html)
 * [A private RTMP server guide from the OBS forums.](https://obsproject.com/forum/resources/how-to-set-up-your-own-private-rtmp-server-using-nginx.50/) (Notable for NGINX server configuration)
 * [The official NGINX for Windows page; compiled Windows binaries.](http://nginx-win.ecsds.eu)
-* [FFMPEG's documentation regarding 'DirectShow'](https://trac.ffmpeg.org/wiki/DirectShow).
+* ['ffmpeg''s documentation regarding 'DirectShow'](https://trac.ffmpeg.org/wiki/DirectShow).
 
-#Streaming audio:#
-Audio is a bit of an issue itself. Though, you could stream audio yourself using FFMPEG (Or similar), this "README" does not cover this. Documentation regarding audio streaming may be provided at a later date. In the mean time, if you're using a voice chatting client, options may be available to send audio to players. For example, Windows has the "Stereo Mix" device, as well as a number of third-party solutions. If all else fails, [you can look into RTMP audio streaming using FFMPEG](https://trac.ffmpeg.org/wiki/StreamingGuide). As far as DirectShow goes, you may be able to retrieve audio by specifiying an audio device to FFMPEG. For further documentation on this subject, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
+#Streaming Audio:#
+Audio is a bit of an issue itself. Though, you could stream audio yourself using 'ffmpeg' (Or similar), this "README" does not cover this. Documentation regarding audio streaming may be provided at a later date. In the mean time, if you're using a voice chatting client, options may be available to send audio to players. For example, Windows has the "Stereo Mix" device, as well as a number of third-party solutions. If all else fails, [you can look into RTMP audio streaming using 'ffmpeg'](https://trac.ffmpeg.org/wiki/StreamingGuide). As far as DirectShow goes, you may be able to retrieve audio by specifiying an audio device to 'ffmpeg'. For further documentation on this subject, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
