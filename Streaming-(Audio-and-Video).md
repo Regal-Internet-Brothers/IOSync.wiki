@@ -1,15 +1,15 @@
 #Streaming Video:#
 NOTE: Video streaming requires an RTMP server for this example. 
 
-Video can be streamed and received using (Mostly open source) tools like ['ffmpeg'](http://ffmpeg.org), and ['NGINX'](http://nginx.org). Compiled binaries can be found on the websites linked.
+Video can be streamed and received using (Mostly open source) tools like ['ffmpeg'](http://ffmpeg.org), and ['nginx'](http://nginx.org). Compiled binaries can be found on the websites linked.
 
 Several streaming solutions are available aside from 'ffmpeg', but they usually aren't oriented around zero-latency streaming. *For example, [OBS (Open Broadcast Software)](https://obsproject.com) is a great solution for normal video streams, but it tends to be problematic for this kind of setup.*
 
-NGINX has specific versions with RTMP support, RTMP support will be needed to follow this recommended solution. For Windows machines, you can find [compiled binaries here](http://nginx-win.ecsds.eu). For more information, please view the "Notable references" section.
+'nginx' has specific versions with RTMP support, RTMP support will be needed to follow this recommended solution. For Windows machines, you can find [compiled binaries here](http://nginx-win.ecsds.eu). For more information, please view the "Notable references" section.
 
-[An excellent guide](https://obsproject.com/forum/resources/how-to-set-up-your-own-private-rtmp-server-using-nginx.50/) for setting NGINX up as an RTMP server can be found on the OBS forums. There aren't necessarily special settings needed for NGINX after following that guide. You may want to specify a "chunk size", or "buffer length", but doing this should be optional.
+[An excellent guide](https://obsproject.com/forum/resources/how-to-set-up-your-own-private-rtmp-server-using-nginx.50/) for setting 'nginx' up as an RTMP server can be found on the OBS forums. There aren't necessarily special settings needed for 'nginx' after following that guide. You may want to specify a "chunk size", or "buffer length", but doing this should be optional.
 
-Initial testing of NGINX for these purposes was done using the following settings:
+Initial testing of 'nginx' for these purposes was done using the following settings:
 > chunk_size 1024;
 > buflen 16ms;
 
@@ -57,11 +57,11 @@ How to fill out the template:
     * When hosting an RTMP server, you may currently use the same port-number as IOSync. This is because IOSync is currently UDP based, and *RTMP* is generally a TCP-based protocol.
     * This port must be forwarded/open for the RTMP-server's network (TCP). Opening the same port for IOSync may not count if you did not open it for TCP.
   * APPLICATION_NAME_HERE:
-    * The name of the "application" on the NGINX server; this basically acts as a parent directory for streams.
+    * The name of the "application" on the 'nginx' server; this basically acts as a parent directory for streams.
   * STREAM_NAME_OF_CHOICE:
     * Unless your RTMP server has specific settings against this, this is user-defined.
     * Obviously, the only stipulation for using this file/folder/stream name is to use the same address for clients.
-    * Once again, this depends on the server's settings. But, by default, you should be okay doing this with NGINX.
+    * Once again, this depends on the server's settings. But, by default, you should be okay doing this with 'nginx'.
   * Other:
     * The portion specifying "-tune zerolatency" is important; as the argument-name implies, it reduces latency significantly.
     * The "animation" tuning may add latency; testing unconclusive.
@@ -87,8 +87,8 @@ For further documentation on 'ffmpeg', [please read their official documentation
 **Notable references:**
 * [The 'ffmpeg' streaming guide.](https://trac.ffmpeg.org/wiki/StreamingGuide)
 * [General documentation for 'ffmpeg'.](https://ffmpeg.org/ffmpeg.html)
-* [A private RTMP server guide from the OBS forums.](https://obsproject.com/forum/resources/how-to-set-up-your-own-private-rtmp-server-using-nginx.50/) (Notable for NGINX server configuration)
-* [The official NGINX for Windows page; compiled Windows binaries.](http://nginx-win.ecsds.eu)
+* [A private RTMP server guide from the OBS forums.](https://obsproject.com/forum/resources/how-to-set-up-your-own-private-rtmp-server-using-nginx.50/) (Notable for 'nginx' server configuration)
+* [The official 'nginx' for Windows page; compiled Windows binaries.](http://nginx-win.ecsds.eu)
 * ['ffmpeg''s documentation regarding 'DirectShow'](https://trac.ffmpeg.org/wiki/DirectShow).
 
 #Streaming Audio:#
