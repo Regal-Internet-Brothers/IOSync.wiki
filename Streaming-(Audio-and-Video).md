@@ -92,7 +92,7 @@ For further documentation on 'ffmpeg', [please read their official documentation
 * ['ffmpeg''s documentation regarding 'DirectShow'](https://trac.ffmpeg.org/wiki/DirectShow).
 
 #Streaming Audio:#
-Audio streaming may be done separately, or through 'ffmpeg'. For the sake of example, I will be showing you how to stream audio with your video. Please view the ["Streaming Video" section](#Streaming-Video) beforehand.
+Audio streaming may be done separately, or through 'ffmpeg'. For the sake of example, I will be showing you how to stream audio with your video. Please view the ["Streaming Video" section](#streaming-video) beforehand.
 
 Following the example in the video section, we can add to the command-line arguments for the 'ffmpeg' binary specifically. First off, we'll want to specify an audio device/stream to 'dshow'.
 To do this, add:
