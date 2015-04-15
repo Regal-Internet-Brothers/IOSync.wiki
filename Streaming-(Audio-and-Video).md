@@ -37,7 +37,7 @@ How to fill out the template:
   * DSHOW_STREAM_HERE:
     * This is the DirectShow device/stream as explained above. For more information, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
   * FRAMERATE:
-    * This represents the framerate of the encoded video. Some players may have trouble playing abnormal framerates. It's best to just keep this as 30, or 60 if your internet connection can handle it.
+    * This represents the framerate of the encoded video. Some players may have trouble playing abnormal framerates. It's best to just keep this at 30, or 60 if your internet connection can handle it.
   * VIDEO_WIDTH & VIDEO_HEIGHT:
     * This will be the resolution of the encoded video. Please supply the resolution using the correct syntax. Example: "640x480".
     * For the area of the DirectDraw stream/device used, [please view the "crop filter" documentation](https://ffmpeg.org/ffmpeg-filters.html#crop). Using this is ideal when using the "screen-recorder" device/stream.
@@ -53,7 +53,7 @@ How to fill out the template:
     * This should be the (IP) address of the server / RTMP host machine. This is not necessarily the same address as the IOSync host.
   * RTMP_PORT_HERE:
     * The standard RTMP port is 1935. That being said, you may use other ports besides this one.
-    * Specifiying a port (Separated by the ':' character) may not be necessary, if the RTMP server is being hosted using port 1935.
+    * Specifying a port (Separated by the ':' character) may not be necessary, if the RTMP server is being hosted using port 1935.
     * When hosting an RTMP server, you may currently use the same port-number as IOSync. This is because IOSync is currently UDP based, and *RTMP* is generally a TCP-based protocol.
     * This port must be forwarded/open for the RTMP-server's network (TCP). Opening the same port for IOSync may not count if you did not open it for TCP.
   * APPLICATION_NAME_HERE:
@@ -64,7 +64,7 @@ How to fill out the template:
     * Once again, this depends on the server's settings. But, by default, you should be okay doing this with 'nginx'.
   * Other:
     * The portion specifying "-tune zerolatency" is important; as the argument-name implies, it reduces latency significantly.
-    * The "animation" tuning may add latency; testing unconclusive.
+    * The "animation" tuning may add latency; testing inconclusive.
     * The portion specifying the "pix_fmt" argument is there for the sake of maximum compatibility.
 
 **For extra information regarding X264 presets and configuration, [please visit this page](https://trac.ffmpeg.org/wiki/Encode/H.264).**
@@ -92,4 +92,4 @@ For further documentation on 'ffmpeg', [please read their official documentation
 * ['ffmpeg''s documentation regarding 'DirectShow'](https://trac.ffmpeg.org/wiki/DirectShow).
 
 #Streaming Audio:#
-Audio is a bit of an issue itself. Though, you could stream audio yourself using 'ffmpeg' (Or similar), this "README" does not cover this. Documentation regarding audio streaming may be provided at a later date. In the mean time, if you're using a voice chatting client, options may be available to send audio to players. For example, Windows has the "Stereo Mix" device, as well as a number of third-party solutions. If all else fails, [you can look into RTMP audio streaming using 'ffmpeg'](https://trac.ffmpeg.org/wiki/StreamingGuide). As far as DirectShow goes, you may be able to retrieve audio by specifiying an audio device to 'ffmpeg'. For further documentation on this subject, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
+Audio is a bit of an issue itself. Though, you could stream audio yourself using 'ffmpeg' (Or similar), this "README" does not cover this. Documentation regarding audio streaming may be provided at a later date. In the mean time, if you're using a voice chatting client, options may be available to send audio to players. For example, Windows has the "Stereo Mix" device, as well as a number of third-party solutions. If all else fails, [you can look into RTMP audio streaming using 'ffmpeg'](https://trac.ffmpeg.org/wiki/StreamingGuide). As far as DirectShow goes, you may be able to retrieve audio by specifying an audio device to 'ffmpeg'. For further documentation on this subject, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
