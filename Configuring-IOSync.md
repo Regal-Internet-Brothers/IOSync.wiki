@@ -4,7 +4,7 @@ As of the first pre-release, IOSync supports configuration through an external I
 ## Using a Configuration File ##
 IOSync's configuration functionality allows you to easily manage virtual devices. This allows you to limit what can and can not be done on your machine. In addition to this, a configuration file allows you to quickly restart the application, without going through the input-boilerplate.
 
-In this article, I'll be going over most of IOSync's configuration functionality. As a reference, here's descriptions for each section and its properties. If a property does not specify specific values, or kinds of value, it should be assumed as a boolean (True/False, 1/0, Y/N).
+In this article, I'll be going over most of IOSync's configuration functionality. As a reference, here's descriptions for each section and its properties. If a property does not specify specific values, or kinds of values, it should be assumed as a boolean (true/false, 1/0, Y/N).
 
 **Sections:**
 * *application* : This houses configuration options for the application itself. (Client & Server)
@@ -40,7 +40,7 @@ If no console/shell is provided, IOSync may (On Windows) manually allocate one i
 
 At this time, IOSync does not support proper configuration using application-arguments. It does, however, support "quick-launching" using these arguments. This behavior is largely susceptible to change, but here's a rough overview of the current "arguments":
 
-The following argument-numbers are partially following the C and C++ standards' 'argv' model for 'main'. This is does not represent the actual code that handles arguments. Internal variable naming-schemes are not relevant. In addition, arguments may have multiple meanings:
+The following argument-numbers are partially following the C and C++ standards' 'argv' model for 'main'. This does not represent the actual code that actually handles the arguments. Internal variable naming-schemes are not relevant. In addition, arguments may have multiple meanings:
 * argv[0]: (Partially undefined)
   * Usually system-reserved for the path of the application.
   * **IGNORE**: Used for XInput injection requests; may not be provided.
