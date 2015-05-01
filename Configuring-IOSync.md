@@ -50,5 +50,6 @@ The following argument-numbers are partially following the C and C++ standards' 
   * **XI_INJECT**: Used by external applications (Other architecture) to inject an appropriate XInput injection module.
 * argv[2]:
   * The port used when automatically connecting with the previous argument; **default** unresolved, please use an actual number. (Client)
+  * The process ID (PID) that XI_INJECT uses to target an application.
 
 Use the above information at your own risk. Some of this information may not even be applicable to your version of IOSync. There are currently no plans for adding proper configuration options using command-line arguments.
