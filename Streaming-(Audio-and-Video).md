@@ -1,11 +1,11 @@
 #Streaming Video:#
-NOTE: Video streaming requires an RTMP server for this example. 
+NOTE: This covers video streaming using a dedicated RTMP server, as well as an alternative for hosting one.
 
 Video can be streamed and received using (Mostly open source) tools like ['ffmpeg'](http://ffmpeg.org), and ['nginx'](http://nginx.org). Compiled binaries can be found on the websites linked.
 
 Several streaming solutions are available aside from 'ffmpeg', but they usually aren't oriented around zero-latency streaming. *For example, [OBS (Open Broadcast Software)](https://obsproject.com) is a great solution for normal video streams, but it tends to be problematic for this kind of setup.*
 
-'nginx' has specific versions with RTMP support, RTMP support will be needed to follow this recommended solution. For Windows machines, you can find [compiled binaries here](http://nginx-win.ecsds.eu). For more information, please view the "Notable references" section.
+'nginx' has specific versions with RTMP support. RTMP support will be needed to follow this recommended solution. For Windows machines, you can find [compiled binaries here](http://nginx-win.ecsds.eu). For more information, please view the "Notable references" section.
 
 [An excellent guide](https://obsproject.com/forum/resources/how-to-set-up-your-own-private-rtmp-server-using-nginx.50/) for setting 'nginx' up as an RTMP server can be found on the OBS forums. There aren't necessarily special settings needed for 'nginx' after following that guide. You may want to specify a "chunk size", or "buffer length", but doing this should be optional.
 
@@ -17,13 +17,13 @@ Using those settings should not be required, and could be problematic. It's usua
 
 Once you have an RTMP server running (Either on a dedicated machine, or on one of the computers participating), you'll need to stream to the server. Options are available with 'ffmpeg' to stream directly to individuals, but this segment does not cover this. In most situations where you have more than one person viewing the game, direct streaming isn't as viable.
 
-Using ffmpeg, you can stream to the RTMP server using whichever commands you wish. The exact method of streaming depends on your situation. This segment covers 'DirectShow' streams/devices (And by extension, [Dxtory](http://exkode.com/dxtory-features-en.html)) on Windows. This segment also only covers streaming with X264, if you do not have a distribution of it, [you can find one here](http://www.videolan.org/developers/x264.html). Other encoders have yet to be documented. Using X264, we are able to encode and decode video from the RTMP stream.
+Using 'ffmpeg', you can stream to the RTMP server using whichever commands you wish. The exact method of streaming depends on your situation. This segment covers 'DirectShow' streams/devices (And by extension, [Dxtory](http://exkode.com/dxtory-features-en.html)) on Windows. This segment also only covers streaming with X264. The official builds of 'ffmpeg' should already support this. If you for some reason need an external distribution of it, [you can find one here](http://www.videolan.org/developers/x264.html). Other encoders have yet to be documented. Using X264, we are able to encode and decode video from the RTMP stream.
 
 Documented Situations:
 * On Windows using Dxtory (Proprietary software required):
   * Dxtory provides DirectShow "devices", which are usable from 'ffmpeg'. These are currently called "Dxtory Video X", where X is a number between 1 and 4. Example: "Dxtory Video 1"
 * On Windows using the generic screen recorder (Free for Windows users):
-  * Generic screen recording can be done using the "screen-capture-recorder" device/stream. When using this stream, the ["crop filter"](https://ffmpeg.org/ffmpeg-filters.html#crop) may be useful. The filters are very useful if you're willing to learn how to use them. Crop filter example: "-vf crop=WIDTH:HEIGH" (Where 'WIDTH' and 'HEIGHT' are user-defined)
+  * Generic screen recording can be done using the "screen-capture-recorder" device/stream. When using this stream, the ["crop filter"](https://ffmpeg.org/ffmpeg-filters.html#crop) may be useful. The filters are very useful if you're willing to learn how to use them. Crop filter example: "-vf crop=WIDTH:HEIGHT" (Where 'WIDTH' and 'HEIGHT' are user-defined)
 
 **If you are unsure about available DirectShow devices, you may use this command to enumerate them:**
 > ffmpeg -list_devices true -f dshow -i dummy
@@ -73,7 +73,7 @@ Once you've filled out the above template (Or wrote it yourself), use that comma
 
 **Now that we've set up our stream, and an RTMP, players need to actually watch it.** Watching the stream can be done using a number of media players, for example, Media Player Class and VLC have RTMP support. Using these media players may be beneficial, however, their options for reading RTMP streams aren't covered here.
 
-For the sake of example, we'll be keeping things simple by using 'ffshow'. 'ffshow' is a tool (Commonly distributed with the 'ffmpeg' project), which allows you to playback audio and/or video. We'll be using it to read the RTMP stream.
+For the sake of example, we'll be keeping things simple by using 'ffplay'. 'ffplay' is a tool (Commonly distributed with the 'ffmpeg' project), which allows you to playback audio and/or video. We'll be using it to read the RTMP stream.
 
 Following the documentation for the previous template, this should be straight forward:
 > ffplay rtmp://RTMP_SERVER_ADDRESS_HERE:RTMP_PORT_HERE/APPLICATION_NAME_HERE/STREAM_NAME_OF_CHOICE -fflags nobuffer
