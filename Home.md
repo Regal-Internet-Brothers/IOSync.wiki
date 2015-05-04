@@ -1,5 +1,5 @@
 ## Getting Started ##
-**Welcome to IOSync; *your "best" chance* at playing local multiplayer games over the internet.**
+**Welcome to IOSync; local multiplayer games over the internet.**
 
 #### What does IOSync do? ####
 IOSync allows you to easily stream input to a remote machine, effectively providing half the work needed to play a game from another computer.
