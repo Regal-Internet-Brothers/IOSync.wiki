@@ -19,7 +19,7 @@ In this article, I'll be going over most of IOSync's configuration functionality
     * ***max_controllers*** : This specifies the maximum number of controllers/gamepads that are possible to connect. By specifying ***maximum***, you ensure that the number of gamepads is not artificially limited. (Client: Physical controllers | Server: Virtual controllers) **(Property name may change)**
     * ***vjoy***: Enables vJoy simulation-support for servers. (Server)
     * ***vjoy_offset***: Offsets the initial vJoy device used. (Server: Experimental)
-* *networking*: This houses configuration options for networking options. (Client & Server)
+* *network*: This houses configuration options for networking options. (Client & Server)
   * Properties:
     * ***address*** : The address used to connect to a remote system. (Client: A port may also be specified by using the **:** separator. | Server: If a port is specified, *it will be used*.)
     * ***port*** : This may be used to manually supply a port, rather than using ***address***. This takes 
