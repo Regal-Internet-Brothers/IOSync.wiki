@@ -1,5 +1,7 @@
 **Please read [[the other pages|Home]], before *following* this one.**
 
+On Windows, before you can run IOSync, you will need to download an [appropriate Visual C++ redistributable package](https://www.microsoft.com/en-us/download/details.aspx?id=40784). The project currently uses the [Visual Studio 2013 redistributable(s)](https://www.microsoft.com/en-us/download/details.aspx?id=40784). The required redistributable(s) may change as the project moves forward. **This is required to run IOSync on Windows**.
+
 Simply open the IOSync binary you've retrieved (Compiled releases may be [found here](https://github.com/Regal-Internet-Brothers/IOSync/releases), or you may compile it yourself), then enter the information requested.
 
 In order to host a server with IOSync, you will need to open at least one port in your router's firewall (UDP). This can be done by using your router's configuration functionality, or if your router supports UPnP, you can use tools like ['portmapper'](https://github.com/kaklakariada/portmapper) (By [kaklakariada](https://github.com/kaklakariada)). That particular solution requires you to install [an appropriate Java runtime](http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html). Of course, that tool can also be useful for other applications. Under some situations, port forwarding may not be required. In addition, **clients should not be required to open ports for their firewalls**, most routers will allow for UDP I/O as long as their end initiates the first packet (Connecting to the remote machine).
