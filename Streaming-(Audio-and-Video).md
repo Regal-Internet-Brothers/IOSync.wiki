@@ -35,8 +35,7 @@ Documented Situations:
 Once you know what device you're going to use, you can either input the information yourself, or you can work off of this template:
 > ffmpeg -f dshow -i video="DSHOW_STREAM_HERE" -r FRAMERATE -s VIDEO_WIDTHxVIDEO_HEIGHT -threads THREAD_COUNT_HERE -vcodec libx264 -tune zerolatency -preset X264_PRESET_HERE -pix_fmt yuv444p -f flv rtmp://RTMP_SERVER_ADDRESS_HERE:RTMP_PORT_HERE/APPLICATION_NAME_HERE/STREAM_NAME_OF_CHOICE
 
-How to fill out the template:
-    * For an example, view below.
+How to fill out the template (For an example, view below):
   * DSHOW_STREAM_HERE:
     * This is the DirectShow device/stream as explained above. For more information, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
   * FRAMERATE:
