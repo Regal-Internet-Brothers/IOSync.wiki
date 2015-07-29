@@ -19,6 +19,8 @@ Once you have an RTMP server running (Either on a dedicated machine, or on one o
 
 Using 'ffmpeg', you can stream to the RTMP server using whichever commands you wish. The exact method of streaming depends on your situation. This segment covers 'DirectShow' streams/devices (And by extension, [Dxtory](http://exkode.com/dxtory-features-en.html)) on Windows. This segment also only covers streaming with X264. The official builds of 'ffmpeg' should already support this. If you for some reason need an external distribution of it, [you can find one here](http://www.videolan.org/developers/x264.html). Other encoders have yet to be documented. Using X264, we are able to encode and decode video from the RTMP stream.
 
+Other streaming solutions, such as RTP and RTSP may also be used, but are not documented here. The [official 'ffmpeg' streaming guide](https://trac.ffmpeg.org/wiki/StreamingGuide) may help with streaming over [RTP](https://trac.ffmpeg.org/wiki/StreamingGuide#StreamingasimpleRTPaudiostreamfromFFmpeg) or [RTSP](https://trac.ffmpeg.org/wiki/StreamingGuide#Pointtopointstreaming). [Point-to-point streaming](https://trac.ffmpeg.org/wiki/StreamingGuide#Pointtopointstreaming) may be ideal with two players. Point-to-point streaming solutions do not require third party tools. Although, you will still need 'ffplay' (Or similar).
+
 Documented Situations:
 * On Windows using Dxtory (Proprietary software required):
   * Dxtory provides DirectShow "devices", which are usable from 'ffmpeg'. These are currently called "Dxtory Video X", where X is a number between 1 and 4. Example: "Dxtory Video 1"
@@ -34,6 +36,7 @@ Once you know what device you're going to use, you can either input the informat
 > ffmpeg -f dshow -i video="DSHOW_STREAM_HERE" -r FRAMERATE -s VIDEO_WIDTHxVIDEO_HEIGHT -threads THREAD_COUNT_HERE -vcodec libx264 -tune zerolatency -preset X264_PRESET_HERE -pix_fmt yuv444p -f flv rtmp://RTMP_SERVER_ADDRESS_HERE:RTMP_PORT_HERE/APPLICATION_NAME_HERE/STREAM_NAME_OF_CHOICE
 
 How to fill out the template:
+    * For an example, view below.
   * DSHOW_STREAM_HERE:
     * This is the DirectShow device/stream as explained above. For more information, [click here](https://trac.ffmpeg.org/wiki/DirectShow).
   * FRAMERATE:
@@ -49,6 +52,7 @@ How to fill out the template:
     * [If not, this page should help you pick a preset.](https://trac.ffmpeg.org/wiki/Encode/H.264)
     * The exact preset you should use depends on the situation, and the processors available.
     * Initial testing was done using "faster" and higher; "veryfast", "superfast", and "ultrafast".
+    * The "fast" and "faster" presets, paired with high-to-medium CRF values has yielded the lowest latency streams with further testing.
   * RTMP_SERVER_ADDRESS_HERE:
     * This should be the (IP) address of the server / RTMP host machine. This is not necessarily the same address as the IOSync host.
   * RTMP_PORT_HERE:
@@ -69,9 +73,14 @@ How to fill out the template:
 
 **For extra information regarding X264 presets and configuration, [please visit this page](https://trac.ffmpeg.org/wiki/Encode/H.264).**
 
+For the lazy, here's a basic template (Modify as you see fit; thread count may need to be changed):
+> ffmpeg -f dshow -i video="Dxtory Video 1" -threads 4 -vcodec libx264 -tune zerolatency -preset fast -crf 30 -pix_fmt yuv444p -an -f flv rtmp://127.0.0.1/live/test
+
+The RTMP stream address may need to be changed. Also note this example's usage of *CRF*. For details, please visit the ['ffmpeg' H.264 encoding guide](https://trac.ffmpeg.org/wiki/Encode/H.264). Also keep the 'dshow' device in mind; [you may need to use "screen-capture-recorder"](https://trac.ffmpeg.org/wiki/DirectShow). **Device/stream input depends on the platform**; this example was written for Windows.
+
 Once you've filled out the above template (Or wrote it yourself), use that command from the command-line in the "binaries" folder ("bin") of your distribution of 'ffmpeg'. Doing this should result in the stream beginning, and being broadcast to anyone who connects to the RTMP server.
 
-**Now that we've set up our stream, and an RTMP, players need to actually watch it.** Watching the stream can be done using a number of media players, for example, Media Player Class and VLC have RTMP support. Using these media players may be beneficial, however, their options for reading RTMP streams aren't covered here.
+**Now that we've set up our stream, and an RTMP server, players need to actually watch it.** Watching the stream can be done using a number of media players, for example, Media Player Classic and VLC have RTMP support. Using these media players may be beneficial, however, their options for reading RTMP streams aren't covered here.
 
 For the sake of example, we'll be keeping things simple by using 'ffplay'. 'ffplay' is a tool (Commonly distributed with the 'ffmpeg' project), which allows you to playback audio and/or video. We'll be using it to read the RTMP stream.
 
