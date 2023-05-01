@@ -1,4 +1,4 @@
-#Streaming Video:#
+# Streaming Video
 NOTE: This covers video streaming using a dedicated RTMP server, as well as an alternative for hosting one.
 
 Video can be streamed and received using (Mostly open source) tools like ['ffmpeg'](http://ffmpeg.org), and ['nginx'](http://nginx.org). Compiled binaries can be found on the websites linked.
